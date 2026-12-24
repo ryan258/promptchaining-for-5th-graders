@@ -4,10 +4,10 @@ The implemented local workflow is recipe → intention → saved run → reviewe
 
 ## Implemented
 
-- Nine editable recipes, including three take-home projects, and a blank-chain editor. A four-step authored Moon example works offline.
-- Six classroom challenges and three professional practice cases with authored answers and editable handoffs. [Classroom challenges](DEMOS.md#try-it-with-a-class) · [Professional practice](PROFESSIONAL-CASES.md)
+- 37 editable recipes (6 general starters, 3 take-home projects, 4 parent/caregiver, 4 teacher, 10 parent insight, and 10 teacher insight), plus a blank-chain editor. A four-step authored Moon example works offline.
+- Seven classroom and take-home challenges (including the dragon prompt-building challenge) and three professional practice cases with authored answers and editable handoffs. [Classroom challenges](DEMOS.md#try-it-with-a-class) · [Professional practice](PROFESSIONAL-CASES.md)
 - A saved offline dragon challenge lets students choose a job, see two earlier answers in the final prompt, and compare prepared answers for the two choices. [Dragon challenge walkthrough](DEMOS.md#build-the-next-prompt)
-- Chain Lab offers four offline missions and a build-your-own option. Students write prompts, choose handoffs, save human answers, and remix a saved chain while keeping the original. [Chain Lab walkthrough](DEMOS.md#build-your-own-chain-in-chain-lab)
+- Chain Lab offers 14 offline missions (4 starter and 10 kid insight) and a build-your-own option. Students write prompts, choose handoffs, save human answers, and remix a saved chain while keeping the original. [Chain Lab walkthrough](DEMOS.md#build-your-own-chain-in-chain-lab)
 - Saved inputs, browser draft recovery, review pace, 1–8 named steps, keyboard shortcuts and ordinary dictation-compatible fields.
 - SQLite checkpoints, one runtime owner, stale-tab checks, explicit starts/retries, pause after the active step, original-answer retention and interruption recovery.
 - Paged run search, current and archived views, resume notes, checkpoint forks, and reusable recipe snapshots.
@@ -47,7 +47,7 @@ Archives accept at most 128 JSON parts, 128 MB compressed and 256 MB expanded. E
 
 The October review used the index at `65cfd55`. The November review opened the owner-supplied index at `675857d` for a bounded look at the request boundary and backup flow. Current worktree changes were verified through source and offline tests.
 
-Shared human policy remains canonical. Generated GitNexus directives were removed from active agent guidance, and the six supplied skill copies were preserved outside active skills under `.claude/retired-gitnexus/`. The owner index was preserved. This is a local policy alignment, not a change to shared Cyborg policy or global integrations.
+Shared human policy remains canonical. The six October skill copies remain preserved outside active skills under `.claude/retired-gitnexus/`, and the owner-maintained `.gitnexus/` index stays available for bounded reviews. Generated GitNexus blocks currently appear at the bottom of `AGENTS.md` and `CLAUDE.md` from an owner index refresh (`2062 symbols, 4831 relationships, 173 execution flows`); they do not override the human-authored policy above them. This is a local policy alignment, not a change to shared Cyborg policy or global integrations.
 
 ## Resume
 

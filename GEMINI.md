@@ -64,7 +64,7 @@ Run:
 - or `./start_app.sh`
 
 Validate:
-- `.venv/bin/python -m pytest -q tests/test_harmony.py tests/test_workbench.py tests/test_workbench_routes.py tests/test_guides.py tests/test_llm_client.py tests/test_server_routes.py`
+- `.venv/bin/python -m pytest -q tests/test_local_request_boundary.py tests/test_harmony.py tests/test_workbench.py tests/test_workbench_routes.py tests/test_guides.py tests/test_llm_client.py tests/test_server_routes.py`
 - Full suites are owner-run. `./verify_demos.sh` uses offline fixtures. Ask before browser checks or live demos.
 
 ## Interaction Protocols

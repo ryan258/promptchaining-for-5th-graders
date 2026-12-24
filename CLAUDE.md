@@ -19,7 +19,7 @@ Python framework for educational prompt chaining, reasoning patterns, and reusab
 - `uvicorn server.main:app --reload --port 8000`
 - `./start_app.sh`
 
-- Test: `.venv/bin/python -m pytest -q tests/test_harmony.py tests/test_workbench.py tests/test_workbench_routes.py tests/test_guides.py tests/test_llm_client.py tests/test_server_routes.py`
+- Test: `.venv/bin/python -m pytest -q tests/test_local_request_boundary.py tests/test_harmony.py tests/test_workbench.py tests/test_workbench_routes.py tests/test_guides.py tests/test_llm_client.py tests/test_server_routes.py`
 - Demo verification: `./verify_demos.sh` runs offline fixtures. Run individual live demos only after deliberate request authorization
 - Format: `python -m black .` (if installed)
 - Type Check: `python -m mypy .` (if installed)
@@ -117,7 +117,7 @@ The human-authored project instructions and `/Users/ryanjohnson/Projects/cyborg/
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
-This project is indexed by GitNexus as **promptchaining-for-5th-graders** (1807 symbols, 4223 relationships, 152 execution flows).
+This project is indexed by GitNexus as **promptchaining-for-5th-graders** (2062 symbols, 4831 relationships, 173 execution flows).
 
 > Index stale? Run `node .gitnexus/run.cjs analyze --index-only` from the project root — it auto-selects an available runner. No `.gitnexus/run.cjs` yet? Bootstrap with `npx`, `bunx`, or `pnpm dlx` — e.g. `bunx gitnexus@latest analyze` (npm 11 npx crash; #1939).
 
