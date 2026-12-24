@@ -635,11 +635,3 @@ def quick_test(topic: str, chain_function: Callable, **kwargs) -> None:
 
     for dim in ['novelty', 'depth', 'coherence', 'pedagogical', 'actionability']:
         print(f"  {dim.capitalize():15s}: Chain {a_scores.get(dim, 0)}/10  |  Baseline {b_scores.get(dim, 0)}/10")
-
-
-if __name__ == "__main__":
-    print("\nEmergence Measurement Tool")
-    print("===========================")
-    print("\nThis module scientifically measures whether prompt chains")
-    print("unlock insights impossible from single mega-prompts.")
-    print("\nRun demos/emergence_measurement_demo.py to see it in action!")

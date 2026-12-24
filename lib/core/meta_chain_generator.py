@@ -656,15 +656,3 @@ def quick_generate(goal: str, **context) -> tuple:
     generator = MetaChainGenerator()
     design, outputs, prompts, usage = generator.design_and_execute(goal, context)
     return design, outputs
-
-
-if __name__ == "__main__":
-    print("🧠 Meta-Chain Generator")
-    print()
-    print("This system designs chains automatically.")
-    print()
-    print("Try:")
-    print('  quick_generate("Teach quantum physics through historical analogies")')
-    print('  quick_generate("Compare machine learning to human learning")')
-    print('  quick_generate("Break down blockchain into teachable parts")')
-    print()

@@ -608,14 +608,3 @@ def quick_compose(recipe_name: str, **kwargs) -> CompositionResult:
 
     steps = recipe_func(**kwargs)
     return composer.compose(steps)
-
-
-if __name__ == "__main__":
-    # Demo
-    print("🎼 Chain Composer Demo")
-    print()
-    print("Try these recipes:")
-    print("  - ChainRecipe.concept_comparison('AI', 'Human Brain')")
-    print("  - ChainRecipe.learning_curriculum(['Python', 'Data Structures', 'Algorithms'])")
-    print("  - ChainRecipe.progressive_depth('Quantum Mechanics')")
-    print()

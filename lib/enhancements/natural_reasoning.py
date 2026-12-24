@@ -969,10 +969,3 @@ def list_patterns():
         print(f"  Use when: {info['use_when']}")
         print(f"  Example: {info['example']}")
     print("\n" + "=" * 70)
-
-
-if __name__ == "__main__":
-    # Demo mode: show all patterns
-    list_patterns()
-
-    print("\nRun demos/natural_reasoning_demo.py to see these patterns in action!")
