@@ -336,24 +336,3 @@ def test_low_energy_pipeline():
         import traceback
         traceback.print_exc()
         raise
-
-
-
-if __name__ == "__main__":
-    import argparse
-
-    tests = {
-        "validation": "test_validation_function",
-        "prompt": "test_prompt_card_generator",
-        "shortcut": "test_shortcut_generator",
-        "guide": "test_guide_generator",
-        "ideas": "test_content_idea_expander",
-        "pipeline": "test_low_energy_pipeline",
-    }
-    parser = argparse.ArgumentParser(description="Run offline MS Blog Content Tools checks.")
-    parser.add_argument("--test", choices=[*tests, "all"], default="all")
-    selected = parser.parse_args().test
-    target = str(Path(__file__).resolve())
-    if selected != "all":
-        target += f"::{tests[selected]}"
-    raise SystemExit(pytest.main(["-q", target]))
