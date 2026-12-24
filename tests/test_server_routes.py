@@ -303,3 +303,15 @@ def test_artifacts_refuse_symlink_aliases_and_bound_reads(tmp_path, monkeypatch)
     assert client.get("/artifacts/alias/secret.json").status_code == 400
     assert client.get("/artifacts/topic/large.json").status_code == 413
     assert {row["topic"] for row in client.get("/artifacts").json()} == {"topic"}
+
+
+def test_ui_routes_reject_non_object_json_payloads():
+    for endpoint, data, expected in [
+        ("/ui/run-pattern", {"pattern_name": "scientific_method", "payload_json": "[1, 2]"}, "Use a valid JSON object for these inputs."),
+        ("/ui/run-adversarial", {"pattern_name": "red_vs_blue", "payload_json": "123"}, "Use a valid JSON object for these inputs."),
+        ("/ui/meta-design", {"goal": "Teach fractions", "context_json": '"plain"'}, "Use a valid JSON object for context."),
+        ("/ui/meta-execute", {"design_json": "[]"}, "Use a valid JSON object for the design."),
+    ]:
+        response = client.post(endpoint, data=data)
+        assert response.status_code == 200
+        assert expected in response.text

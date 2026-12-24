@@ -539,6 +539,10 @@ def _safe_message(exc: Exception) -> str:
     return user_error(exc)
 
 
+def _error(request: Request, message: str):
+    return templates.TemplateResponse(request, "partials/error.html", {"message": message})
+
+
 def _api_error(exc: Exception) -> HTTPException:
     if isinstance(exc, HTTPException):
         return exc
@@ -850,22 +854,14 @@ async def ui_run_tool(
     context: str = Form(""),
 ):
     if ":" not in tool_key:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": "Invalid tool selection."},
-        )
+        return _error(request, "Invalid tool selection.")
 
     category, tool_name = tool_key.split(":", 1)
 
     try:
         result = await run_in_threadpool(_execute_tool, category, tool_name, topic, context)
     except Exception as e:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": _safe_message(e)},
-        )
+        return _error(request, _safe_message(e))
 
     return templates.TemplateResponse(
         request,
@@ -878,7 +874,10 @@ def _parse_json_payload(payload_json: str) -> Dict[str, Any]:
     payload_json = (payload_json or "").strip()
     if not payload_json:
         return {}
-    return json.loads(payload_json)
+    parsed = json.loads(payload_json)
+    if not isinstance(parsed, dict):
+        raise json.JSONDecodeError("Expected a JSON object", payload_json, 0)
+    return parsed
 
 
 @app.post("/ui/run-pattern", response_class=HTMLResponse)
@@ -888,29 +887,17 @@ async def ui_run_pattern(
     form = await request.form()
     pattern_name = str(form.get("pattern_name") or "").strip()
     if not pattern_name:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": "Select a reasoning pattern before running it."},
-        )
+        return _error(request, "Select a reasoning pattern before running it.")
 
     try:
         payload = _collect_form_payload(form, REASONING_PATTERNS, pattern_name)
     except json.JSONDecodeError:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": "Use a valid JSON object for these inputs."},
-        )
+        return _error(request, "Use a valid JSON object for these inputs.")
 
     try:
         result = await run_in_threadpool(_execute_pattern, pattern_name, payload)
     except Exception as e:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": _safe_message(e)},
-        )
+        return _error(request, _safe_message(e))
 
     return templates.TemplateResponse(
         request,
@@ -926,29 +913,17 @@ async def ui_run_adversarial(
     form = await request.form()
     pattern_name = str(form.get("pattern_name") or "").strip()
     if not pattern_name:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": "Select an adversarial pattern before running it."},
-        )
+        return _error(request, "Select an adversarial pattern before running it.")
 
     try:
         payload = _collect_form_payload(form, ADVERSARIAL_PATTERNS, pattern_name)
     except json.JSONDecodeError:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": "Use a valid JSON object for these inputs."},
-        )
+        return _error(request, "Use a valid JSON object for these inputs.")
 
     try:
         result = await run_in_threadpool(_execute_adversarial, pattern_name, payload)
     except Exception as e:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": _safe_message(e)},
-        )
+        return _error(request, _safe_message(e))
 
     return templates.TemplateResponse(
         request,
@@ -969,11 +944,7 @@ async def ui_meta_design(
         try:
             context = _parse_json_payload(context_json)
         except json.JSONDecodeError:
-            return templates.TemplateResponse(
-                request,
-                "partials/error.html",
-                {"message": "Use a valid JSON object for context."},
-            )
+            return _error(request, "Use a valid JSON object for context.")
     else:
         context = _parse_context_text(context_text)
 
@@ -988,11 +959,7 @@ async def ui_meta_design(
         design = await run_in_threadpool(advanced.design_chain, goal, context, constraint_list,
                                         generator_factory=MetaChainGenerator)
     except Exception as e:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": _safe_message(e)},
-        )
+        return _error(request, _safe_message(e))
 
     return templates.TemplateResponse(
         request,
@@ -1009,26 +976,14 @@ async def ui_meta_execute(
     try:
         design_data = _parse_json_payload(design_json)
     except json.JSONDecodeError:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": "Use a valid JSON object for the design."},
-        )
+        return _error(request, "Use a valid JSON object for the design.")
 
     try:
         result = await run_in_threadpool(_execute_meta_chain_design, design_data)
     except HTTPException as e:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": e.detail},
-        )
+        return _error(request, e.detail)
     except Exception as e:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": _safe_message(e)},
-        )
+        return _error(request, _safe_message(e))
 
     return templates.TemplateResponse(
         request,
@@ -1042,11 +997,7 @@ async def ui_artifacts(request: Request):
     try:
         data = await list_artifacts()
     except HTTPException as e:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": e.detail},
-        )
+        return _error(request, e.detail)
     return templates.TemplateResponse(
         request,
         "partials/artifacts.html",
@@ -1059,11 +1010,7 @@ async def ui_artifact_detail(request: Request, topic: str, filename: str):
     try:
         data = await get_artifact(topic, filename)
     except HTTPException as e:
-        return templates.TemplateResponse(
-            request,
-            "partials/error.html",
-            {"message": e.detail},
-        )
+        return _error(request, e.detail)
 
     return templates.TemplateResponse(
         request,
