@@ -24,7 +24,6 @@ from lib.enhancements.adversarial_chains import (
     adversarial_socratic,
     list_patterns
 )
-import json
 
 
 def demo_red_vs_blue():

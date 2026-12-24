@@ -27,7 +27,6 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from lib.core.meta_chain_generator import MetaChainGenerator
-from lib.core.chain import MinimalChainable
 from lib.core.artifact_store import remove_artifact_mirror
 from lib.core.llm_client import request_completion as core_prompt
 from lib.enhancements.natural_reasoning import REASONING_PATTERNS
@@ -897,7 +896,7 @@ async def ui_run_pattern(
 
     try:
         payload = _collect_form_payload(form, REASONING_PATTERNS, pattern_name)
-    except json.JSONDecodeError as e:
+    except json.JSONDecodeError:
         return templates.TemplateResponse(
             request,
             "partials/error.html",
@@ -935,7 +934,7 @@ async def ui_run_adversarial(
 
     try:
         payload = _collect_form_payload(form, ADVERSARIAL_PATTERNS, pattern_name)
-    except json.JSONDecodeError as e:
+    except json.JSONDecodeError:
         return templates.TemplateResponse(
             request,
             "partials/error.html",
@@ -969,7 +968,7 @@ async def ui_meta_design(
     if context_json.strip():
         try:
             context = _parse_json_payload(context_json)
-        except json.JSONDecodeError as e:
+        except json.JSONDecodeError:
             return templates.TemplateResponse(
                 request,
                 "partials/error.html",
@@ -1009,7 +1008,7 @@ async def ui_meta_execute(
 ):
     try:
         design_data = _parse_json_payload(design_json)
-    except json.JSONDecodeError as e:
+    except json.JSONDecodeError:
         return templates.TemplateResponse(
             request,
             "partials/error.html",

@@ -1079,68 +1079,6 @@ Respond in JSON:
 # SEO OPTIMIZER
 # ============================================================================
 
-def optimize_content_seo(content: str, keywords: List[str] = None) -> str:
-    """
-    Optimize existing markdown content for SEO.
-    
-    Args:
-        content: The markdown content to optimize
-        keywords: List of target keywords (optional)
-        
-    Returns:
-        Optimized markdown content
-    """
-    model_info = get_model()
-    keywords_str = ", ".join(keywords) if keywords else "relevant MS and accessibility keywords"
-
-    # Handle long content
-    content_preview = content[:3000]
-    truncation_note = ""
-    if len(content) > 3000:
-        print(f"⚠️  Warning: Content is {len(content)} chars, optimizing first 3000 chars only")
-        truncation_note = "\n\n[NOTE: Content truncated to 3000 chars. Optimize what's shown and return only the optimized portion.]"
-
-    prompts = [
-        f"""You are an SEO expert. Optimize this markdown content.
-
-Target Keywords: {{{{keywords_str}}}}
-
-Content:
-{{{{content_preview}}}}{{{{truncation_note}}}}
-
-Tasks:
-1. Improve title for CTR and keywords (keep it under 60 chars)
-2. Refine meta description in front matter (under 160 chars)
-3. Ensure headings are hierarchical (H1, H2, H3) and keyword-rich
-4. Add alt text suggestions to any image placeholders
-5. Improve readability (short paragraphs, bullet points)
-6. Ensure 'tags' in front matter are relevant
-
-Constraint: Do NOT change the core meaning, helpfulness, or tone. Keep it accessible.
-
-Return the optimized markdown content. Do not include explanations or commentary."""
-    ]
-
-    result, filled_prompts, usage, _ = MinimalChainable.run(
-        context={"keywords_str": keywords_str, "content_preview": content_preview, "truncation_note": truncation_note},
-        model=model_info,
-        llm_callable=request_completion,
-        return_trace=True,
-        prompts=prompts
-    )
-    
-    optimized_content = result[-1]
-    
-    # Log the optimization
-    MinimalChainable.log_to_markdown(
-        "seo_optimizer",
-        filled_prompts,
-        result,
-        usage
-    )
-
-    return optimized_content
-
 
 # ============================================================================
 # LOW-ENERGY PIPELINE - THE COMPLETE SYSTEM

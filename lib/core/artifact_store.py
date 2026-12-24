@@ -231,24 +231,6 @@ class ArtifactStore:
 
         return output
 
-    def export_for_web(self) -> Dict[str, Any]:
-        """
-        Export artifact store in a format suitable for web UI.
-
-        Returns:
-            Dict with topics, artifacts, and metadata
-        """
-        return {
-            "topics": self.list_topics(),
-            "artifacts": {
-                key: {
-                    "data": value,
-                    "metadata": self.metadata.get(key, {})
-                }
-                for key, value in self.query("*:*").items()
-            }
-        }
-
     def _normalize_key(self, key: str) -> str:
         """
         Convert a topic to a safe, normalized key.

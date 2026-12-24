@@ -10,12 +10,8 @@ import os
 import math
 
 
-DEFAULT_MODELS = (
-    "openai/gpt-3.5-turbo",
-    "google/gemini-flash-1.5",
-    "google/gemini-pro-1.5",
-)
 OPENROUTER_FREE_MODEL = "openrouter/free"
+DEFAULT_MODELS = (OPENROUTER_FREE_MODEL,)
 
 
 def configured_model_names(*, for_workbench: bool = False) -> Tuple[str, ...]:
@@ -72,14 +68,6 @@ def build_models() -> Tuple[OpenAI, Tuple[str, ...]]:
     """
     load_dotenv()
     openrouter_api_key = os.getenv("OPENROUTER_API_KEY")
-    openrouter_site_url = os.getenv(
-        "OPENROUTER_SITE_URL",
-        "https://github.com/ryanjohnson/promptchaining-for-5th-graders",
-    )
-    openrouter_app_name = os.getenv(
-        "OPENROUTER_APP_NAME",
-        "Prompt Chaining for 5th Graders",
-    )
 
     if not has_api_key():
         raise ValueError(
@@ -129,7 +117,7 @@ def get_prompt_settings() -> Dict[str, Any]:
             ),
             "X-Title": os.getenv(
                 "OPENROUTER_APP_NAME",
-                "Prompt Chaining for 5th Graders",
+                "Prompt Chaining Studio",
             ),
         },
     }
