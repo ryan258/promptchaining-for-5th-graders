@@ -73,7 +73,7 @@ When `OPENROUTER_MODELS` and `DEFAULT_MODEL` are unset or blank, Free is Studio'
 OPENROUTER_MODELS="openrouter/free"
 ```
 
-For more choices, enter 1–30 comma-separated OpenRouter model IDs in `OPENROUTER_MODELS`. This takes precedence over `DEFAULT_MODEL`. Studio shows the configured models in order and includes Free. Legacy core callers use their own defaults when both model settings are blank.
+For more choices, enter 1–30 comma-separated OpenRouter model IDs in `OPENROUTER_MODELS`. This takes precedence over `DEFAULT_MODEL`. Studio shows the configured models in order and includes Free. Legacy core callers also fall back to `openrouter/free` when both model settings are blank.
 
 ## Set limits you understand
 

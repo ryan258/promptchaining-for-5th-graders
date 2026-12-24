@@ -29,6 +29,8 @@ The implemented local workflow is recipe → intention → saved run → reviewe
 
 ## Local verification
 
+On December 24, 2026, after removing unused `__main__` blocks, extracting the `server/main.py` UI error helper, and hardening `_parse_json_payload` against non-object JSON, the canonical targeted offline group passed **194 tests** (and **222 tests** including the directly modified framework and MS blog test files). `./pc doctor`, `./verify_demos.sh` (Moon walkthrough, 10 practice cases, portable chain), shell and JavaScript syntax checks, and `git diff --check` also passed.
+
 The November 11 harmony pass exercised the workbench, request boundary, Guides, portable framework, artifact library and MS draft tools in targeted offline test groups. The offline demo smoke check completed the Moon walkthrough, all three professional cases and a portable chain. The local setup diagnostic and syntax checks passed. [Verification commands](TESTING.md)
 
 On October 25, 2026, the repair group passed **129 targeted offline tests** across the workbench, routes, Guides, provider client, chain engine, composer, meta-chain and enhancement modules. `./pc doctor`, shell and JavaScript syntax, local documentation links, and Git whitespace checks also passed for that snapshot. See [Testing](TESTING.md) for current scoped commands.
