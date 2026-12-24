@@ -13,9 +13,7 @@ sys.path.insert(0, str(project_root))
 
 from lib.core.meta_chain_generator import (
     MetaChainGenerator,
-    CognitiveMoveLibrary,
-    CognitiveMove,
-    quick_generate
+    CognitiveMoveLibrary
 )
 
 

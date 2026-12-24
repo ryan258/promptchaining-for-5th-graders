@@ -1,9 +1,8 @@
 
 import os
 import json
-import shutil
 import pytest
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 from tools.cost_report import parse_cost_from_log
 from tools.tool_utils import learning_profile_fields, save_chain_output
 

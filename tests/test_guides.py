@@ -10,7 +10,7 @@ from markdown_it import MarkdownIt
 from lib.core import llm_client
 from lib.workbench.guides import GUIDES, GuideBook, GuideUnavailable
 from lib.workbench.models import Recipe, Run, Step
-from server import guides as guide_routes, workbench
+from server import workbench
 from server.main import app
 
 ROOT = Path(__file__).resolve().parents[1]

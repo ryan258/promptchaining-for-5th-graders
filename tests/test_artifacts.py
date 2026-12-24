@@ -3,9 +3,7 @@
 Quick test to verify artifact system works correctly.
 """
 
-import os
 import sys
-import json
 from pathlib import Path
 
 # Add project root to path

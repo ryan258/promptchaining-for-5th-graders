@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from lib.core.artifact_store import ArtifactStore
 from lib.core.chain_composer import ChainComposer, ChainStep
 
